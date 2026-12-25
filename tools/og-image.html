@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<!-- Fuente de frontend/og.png (1200×630). Regenerar con: ./tools/render-og.ps1 -->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: #fdf6e3;
+    background:
+      radial-gradient(ellipse 520px 460px at 330px 330px, rgba(244, 196, 48, 0.26), transparent 70%),
+      radial-gradient(ellipse 600px 400px at 1100px 0px, rgba(225, 29, 72, 0.18), transparent 70%),
+      radial-gradient(ellipse 700px 380px at 900px 700px, rgba(34, 197, 94, 0.16), transparent 70%),
+      linear-gradient(160deg, #07131e 0%, #0a201b 50%, #0f2612 100%);
+    position: relative;
+  }
+  .snow { position: absolute; inset: 0; }
+  .frame {
+    position: absolute; inset: 18px; border-radius: 34px;
+    border: 2px solid rgba(244, 196, 48, 0.28);
+    box-shadow: inset 0 0 60px rgba(244, 196, 48, 0.06);
+  }
+  .tree { position: absolute; left: 40px; top: 28px; width: 580px; height: 580px; }
+  .copy { position: absolute; left: 640px; top: 62px; width: 510px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 9px 20px; border-radius: 999px;
+    background: rgba(244, 196, 48, 0.16); border: 1.5px solid rgba(244, 196, 48, 0.45);
+    font-family: 'Outfit'; font-weight: 700; font-size: 19px; letter-spacing: 3px;
+    color: #fcd34d; text-transform: uppercase;
+  }
+  h1 {
+    font-family: 'Outfit'; font-weight: 900; font-size: 92px; line-height: 0.95;
+    margin-top: 22px; letter-spacing: -2px;
+    background: linear-gradient(180deg, #fef3c7 0%, #fcd34d 45%, #f59e0b 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 4px 18px rgba(244, 196, 48, 0.35));
+  }
+  .lead {
+    font-family: 'Outfit'; font-weight: 700; font-size: 34px; line-height: 1.18;
+    margin-top: 20px; color: #ffffff;
+  }
+  .lead em { font-style: normal; color: #fda4af; }
+  .lock {
+    margin-top: 26px; display: flex; align-items: center; gap: 18px;
+    padding: 14px 22px; border-radius: 22px;
+    background: rgba(255, 255, 255, 0.07); border: 1.5px solid rgba(255, 255, 255, 0.16);
+  }
+  .lock .icon {
+    width: 62px; height: 62px; border-radius: 18px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 34px;
+    background: linear-gradient(135deg, #fcd34d, #f59e0b);
+    box-shadow: 0 6px 22px rgba(245, 158, 11, 0.45);
+  }
+  .lock b { display: block; font-family: 'Outfit'; font-weight: 800; font-size: 28px; color: #fcd34d; }
+  .lock span { font-size: 19px; font-weight: 600; color: rgba(253, 246, 227, 0.78); }
+</style>
+</head>
+<body>
+  <svg class="snow" viewBox="0 0 1200 630" id="snow"></svg>
+  <div class="frame"></div>
+
+  <svg class="tree" viewBox="0 0 200 200">
+    <defs>
+      <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#fde68a" stop-opacity="0.95"/>
+        <stop offset="100%" stop-color="#fde68a" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="t1" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#22c55e"/><stop offset="100%" stop-color="#166534"/>
+      </linearGradient>
+      <linearGradient id="t2" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#16a34a"/><stop offset="100%" stop-color="#14532d"/>
+      </linearGradient>
+      <linearGradient id="t3" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#15803d"/><stop offset="100%" stop-color="#0f3d22"/>
+      </linearGradient>
+      <radialGradient id="gold" cx="35%" cy="30%" r="70%">
+        <stop offset="0%" stop-color="#fffbeb"/><stop offset="45%" stop-color="#fcd34d"/><stop offset="100%" stop-color="#b45309"/>
+      </radialGradient>
+      <radialGradient id="red" cx="35%" cy="30%" r="70%">
+        <stop offset="0%" stop-color="#fecdd3"/><stop offset="45%" stop-color="#e11d48"/><stop offset="100%" stop-color="#7f1d1d"/>
+      </radialGradient>
+      <radialGradient id="blue" cx="35%" cy="30%" r="70%">
+        <stop offset="0%" stop-color="#e0f2fe"/><stop offset="45%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#1e3a8a"/>
+      </radialGradient>
+      <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6"/></filter>
+    </defs>
+
+    <ellipse cx="100" cy="186" rx="62" ry="6" fill="rgba(0,0,0,0.4)"/>
+    <rect x="90" y="166" width="20" height="20" rx="3" fill="#5c3a21"/>
+    <path d="M100,96 L24,170 Q100,184 176,170 Z" fill="url(#t3)"/>
+    <path d="M100,62 L38,128 Q100,141 162,128 Z" fill="url(#t2)"/>
+    <path d="M100,30 L58,90 Q100,101 142,90 Z" fill="url(#t1)"/>
+
+    <!-- Guirnalda de luces -->
+    <path d="M70,84 Q100,98 132,82" stroke="#fde68a" stroke-width="0.6" fill="none" opacity="0.6"/>
+    <path d="M52,120 Q100,138 150,118" stroke="#fde68a" stroke-width="0.6" fill="none" opacity="0.6"/>
+    <path d="M36,160 Q100,178 166,158" stroke="#fde68a" stroke-width="0.6" fill="none" opacity="0.6"/>
+    <g id="lights"></g>
+
+    <!-- Estrella -->
+    <circle cx="100" cy="26" r="20" fill="url(#glow)"/>
+    <polygon transform="translate(100,26) scale(0.95)" points="0,-15 4.2,-4.6 15,-4.6 6.4,2.2 9.6,13 0,6.6 -9.6,13 -6.4,2.2 -15,-4.6 -4.2,-4.6"
+      fill="#fcd34d" stroke="#fffbeb" stroke-width="1.2" stroke-linejoin="round"/>
+
+    <!-- Adornos -->
+    <g id="balls"></g>
+
+    <!-- Regalos -->
+    <g transform="translate(46,164)">
+      <rect width="26" height="20" rx="2.5" fill="#e11d48"/><rect x="11" width="4" height="20" fill="#fde047"/>
+      <rect y="8" width="26" height="4" fill="#fde047"/>
+      <path d="M13,0 Q6,-7 4,-2 Q6,1 13,0 Q20,-7 22,-2 Q20,1 13,0" fill="#fde047"/>
+    </g>
+    <g transform="translate(128,168)">
+      <rect width="24" height="16" rx="2.5" fill="#2563eb"/><rect x="10" width="4" height="16" fill="#f8fafc"/>
+      <path d="M12,0 Q6,-6 4,-2 Q6,1 12,0 Q18,-6 20,-2 Q18,1 12,0" fill="#f8fafc"/>
+    </g>
+  </svg>
+
+  <div class="copy">
+    <div class="pill">🎄 Cápsula de Navidad</div>
+    <h1>Árbol<br>Secreto</h1>
+    <p class="lead">Déjame un <em>mensaje secreto</em><br>colgado en mi arbolito</p>
+    <div class="lock">
+      <div class="icon">🔒</div>
+      <div>
+        <b>Se abre el 25 de diciembre</b>
+        <span>Puede ser anónimo · Sin registro</span>
+      </div>
+    </div>
+
+  </div>
+
+<script>
+  // Pseudoaleatorio fijo para que la imagen salga igual en cada render.
+  let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (parent, tag, attrs) => {
+    const node = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+    parent.appendChild(node);
+    return node;
+  };
+
+  const snow = document.getElementById('snow');
+  for (let i = 0; i < 70; i++) {
+    el(snow, 'circle', { cx: rnd() * 1200, cy: rnd() * 630, r: 1 + rnd() * 2.6, fill: '#fff', opacity: 0.25 + rnd() * 0.5 });
+  }
+
+  const colors = ['#fde047', '#f59e0b', '#fef08a', '#fbbf24', '#fb7185'];
+  const lights = document.getElementById('lights');
+  [[78,88],[92,92],[108,92],[124,86], [60,124],[76,130],[94,133],[112,132],[130,127],[144,121],
+   [44,163],[62,168],[82,171],[102,172],[122,170],[142,166],[158,161]].forEach(([x, y], i) => {
+    const c = colors[i % colors.length];
+    el(lights, 'circle', { cx: x, cy: y, r: 4, fill: c, opacity: 0.55, filter: 'url(#soft)' });
+    el(lights, 'circle', { cx: x, cy: y, r: 1.9, fill: c });
+  });
+
+  // Esferas con candado: cada una es un mensaje secreto.
+  const balls = document.getElementById('balls');
+  const lock = (x, y) => {
+    const g = el(balls, 'g', { transform: `translate(${x},${y})` });
+    el(g, 'circle', { r: 4.6, fill: '#07131e', stroke: '#fcd34d', 'stroke-width': 0.8 });
+    el(g, 'path', { d: 'M-1.5,-0.4 V-1.6 A1.5,1.5 0 0 1 1.5,-1.6 V-0.4', stroke: '#fcd34d', 'stroke-width': 0.8, fill: 'none' });
+    el(g, 'rect', { x: -2.2, y: -0.6, width: 4.4, height: 3.2, rx: 0.6, fill: '#fcd34d' });
+  };
+  [[100,58,'gold',8.5], [80,110,'red',8], [124,112,'blue',7.5], [66,150,'gold',7.5], [104,150,'red',8.5], [140,146,'gold',7]]
+    .forEach(([x, y, fill, r]) => {
+      el(balls, 'line', { x1: x, y1: y - r - 3, x2: x, y2: y - r, stroke: '#fcd34d', 'stroke-width': 0.8 });
+      el(balls, 'rect', { x: x - 2, y: y - r - 1.6, width: 4, height: 2.4, rx: 0.6, fill: '#d4a017' });
+      el(balls, 'circle', { cx: x, cy: y, r, fill: `url(#${fill})` });
+      el(balls, 'ellipse', { cx: x - r * 0.35, cy: y - r * 0.4, rx: r * 0.28, ry: r * 0.18, fill: '#fff', opacity: 0.55 });
+      lock(x + r * 0.75, y - r * 0.75);
+    });
+</script>
+</body>
+</html>

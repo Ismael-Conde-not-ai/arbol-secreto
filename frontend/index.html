@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Árbol Secreto 🎄</title>
+    <meta name="description" content="Cuelga un mensaje secreto en el árbol de tus amigos. Se abre el 25 de diciembre.">
+    <!--OG_TAGS-->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Árbol Secreto 🎄">
+    <meta property="og:description" content="Cuelga un mensaje secreto en el árbol de tus amigos. Se abre el 25 de diciembre.">
+    <!--/OG_TAGS-->
+    <!-- Tailwind CSS compilado (npm run build:css) -->
+    <link rel="stylesheet" href="/styles.css">
+    <!-- Google Fonts: Outfit & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Configuración de fuentes y estilos base */
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(160deg, #07131e 0%, #0a201b 45%, #0f2612 100%);
+            color: #fdf6e3;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        /* Efecto glowmorphism cálido */
+        .glass {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+        .glass-strong {
+            background: rgba(7, 19, 30, 0.90);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(244, 196, 48, 0.30);
+            box-shadow: 0 0 32px rgba(244, 196, 48, 0.12);
+        }
+
+        /* Animación de luces titilantes */
+        @keyframes twinkle {
+            0%, 100% { opacity: 1; transform: scale(1); filter: drop-shadow(0 0 6px currentColor); }
+            50% { opacity: 0.4; transform: scale(0.8); filter: drop-shadow(0 0 2px currentColor); }
+        }
+        .light-dot {
+            animation: twinkle 1.8s infinite ease-in-out;
+        }
+        .light-dot:nth-child(2n) { animation-delay: 0.4s; animation-duration: 2.2s; }
+        .light-dot:nth-child(3n) { animation-delay: 0.9s; animation-duration: 1.6s; }
+        .light-dot:nth-child(4n) { animation-delay: 1.3s; animation-duration: 2.5s; }
+
+        /* Balanceo suave de adornos */
+        @keyframes sway {
+            0%, 100% { transform: rotate(-4deg); }
+            50% { transform: rotate(4deg); }
+        }
+        .ornament-btn {
+            transform-origin: top center;
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
+            animation: sway 4s infinite ease-in-out;
+        }
+        .ornament-btn:nth-child(2n) { animation-delay: -1.2s; animation-duration: 4.5s; }
+        .ornament-btn:nth-child(3n) { animation-delay: -2.5s; animation-duration: 3.8s; }
+        .ornament-btn:hover {
+            animation-play-state: paused;
+            transform: scale(1.22);
+            filter: drop-shadow(0 0 12px rgba(244, 196, 48, 0.85));
+            z-index: 30;
+        }
+
+        /* Resplandor de la estrella superior */
+        @keyframes pulseGlow {
+            0%, 100% { filter: drop-shadow(0 0 10px rgba(244, 196, 48, 0.85)); transform: scale(1); }
+            50% { filter: drop-shadow(0 0 22px rgba(244, 196, 48, 1)); transform: scale(1.08); }
+        }
+        .topper-glow {
+            animation: pulseGlow 2.6s infinite ease-in-out;
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+
+        /* Canvas de nieve y confeti */
+        #snowCanvas, #confettiCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        #snowCanvas { z-index: 1; }
+        #confettiCanvas { z-index: 70; }
+
+        /* Scrollbar sutil */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(244, 196, 48, 0.3); border-radius: 999px; }
+
+        /* Animación de entrada de modales */
+        @keyframes modalPop {
+            0% { opacity: 0; transform: scale(0.9) translateY(12px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-pop {
+            animation: modalPop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+    </style>
+</head>
+<body class="relative selection:bg-amber-400/30 selection:text-amber-100">
+
+    <!-- Canvas de Nieve Animada -->
+    <canvas id="snowCanvas"></canvas>
+    <!-- Canvas de Confeti al desbloquear mensajes -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- Contenedor Principal (Mobile-first centrado) -->
+    <div class="relative z-10 max-w-md mx-auto min-h-screen flex flex-col px-4 pt-4 pb-10">
+
+        <!-- 1. BANNER SUPERIOR DE PRUEBA SOCIAL DINÁMICO -->
+        <div id="social-proof-banner" class="mb-3 px-3.5 py-2 rounded-full bg-gradient-to-r from-amber-500/20 via-rose-500/20 to-amber-500/20 border border-amber-300/30 text-center text-[11px] font-bold text-amber-200 shadow-lg flex items-center justify-center gap-1.5">
+            <span>🔥</span>
+            <span id="social-proof-text">Cargando árbol…</span>
+        </div>
+
+        <!-- Header & Logo -->
+        <header class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-300 to-amber-500 flex items-center justify-center shadow-lg shadow-amber-500/25 text-xl">
+                    🎄
+                </div>
+                <div>
+                    <h1 class="font-display font-extrabold text-xl tracking-tight leading-none text-amber-300">Árbol Secreto</h1>
+                    <p class="text-[11px] text-emerald-200/80 font-medium mt-0.5">Cápsula de Navidad para WhatsApp</p>
+                </div>
+            </div>
+            <!-- Botón rápido de Llave Secreta de Dueño -->
+            <button id="header-key-btn" onclick="saveOwnerKeyWhatsApp()" class="hidden p-2.5 rounded-2xl bg-amber-500/15 hover:bg-amber-500/30 border border-amber-400/30 text-amber-200 transition active:scale-95 flex items-center gap-1.5 text-[11px] font-bold" title="Guardar mi llave secreta en WhatsApp">
+                <span>🔑</span>
+                <span class="hidden sm:inline">Mi llave</span>
+            </button>
+        </header>
+
+        <!-- Pestañas de Navegación (Pill-style) -->
+        <nav id="main-nav" class="glass rounded-full p-1.5 flex items-center gap-1 mb-4 shadow-lg">
+            <button id="tab-tree" onclick="switchTab('tree')" class="flex-1 py-2.5 px-3 rounded-full text-xs sm:text-sm font-bold transition-all bg-amber-400 text-[#07131e] shadow-md">
+                🎄 Mi Arbolito
+            </button>
+            <button id="tab-customize" onclick="switchTab('customize')" class="flex-1 py-2.5 px-3 rounded-full text-xs sm:text-sm font-semibold transition-all text-amber-100/80 hover:text-white">
+                🎨 Personalizar
+            </button>
+            <button id="tab-story" onclick="switchTab('story')" class="flex-1 py-2.5 px-3 rounded-full text-xs sm:text-sm font-semibold transition-all text-amber-100/80 hover:text-white">
+                ✨ Historia 9:16
+            </button>
+        </nav>
+
+        <!-- =========================================
+             VISTA 1: MI ARBOLITO (Interactivo)
+        ========================================== -->
+        <section id="view-tree" class="flex-1 flex flex-col gap-4">
+
+            <!-- Banner de Cuenta Regresiva / Modo Navidad -->
+            <div class="glass rounded-3xl p-3.5 flex items-center justify-between gap-3 border-amber-300/20">
+                <div class="flex items-center gap-3">
+                    <div id="lock-icon-badge" class="w-10 h-10 rounded-2xl bg-amber-400/20 text-amber-300 flex items-center justify-center text-xl shrink-0">
+                        🔒
+                    </div>
+                    <div>
+                        <p id="countdown-title" class="font-display font-bold text-sm text-amber-200 leading-tight">Faltan unos días para Navidad</p>
+                        <p id="countdown-subtitle" class="text-[11px] text-amber-50/70">Los mensajes se abren el 25 de dic.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Aviso de cierre: visible desde la apertura de los mensajes (texto en app.js) -->
+            <div id="farewell-banner" class="hidden rounded-3xl p-4 border-2 border-amber-400/50 bg-gradient-to-br from-amber-400/20 via-rose-500/10 to-emerald-500/15 shadow-lg shadow-amber-500/10">
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-amber-400/25 flex items-center justify-center text-xl shrink-0">⏳</div>
+                    <div class="min-w-0">
+                        <p id="farewell-title" class="font-display font-bold text-sm text-amber-200 leading-tight"></p>
+                        <p id="farewell-text" class="text-[11px] text-amber-50/85 mt-1 leading-relaxed"></p>
+                    </div>
+                </div>
+                <button id="farewell-btn" onclick="downloadAlbum()" class="hidden mt-3 w-full py-2.5 rounded-2xl bg-gradient-to-r from-amber-400 to-yellow-500 text-[#07131e] font-display font-bold text-xs shadow-lg transition active:scale-95">
+                    📄 Descargar mi álbum ahora
+                </button>
+            </div>
+
+            <!-- Tarjeta Principal del Árbol -->
+            <div class="glass rounded-[2rem] p-4 relative overflow-hidden flex flex-col items-center shadow-2xl border-white/15">
+                <!-- Resplandor ambiental trasero -->
+                <div class="absolute top-12 left-1/2 -translate-x-1/2 w-64 h-64 bg-amber-400/15 rounded-full blur-3xl pointer-events-none"></div>
+
+                <!-- Encabezado del Dueño -->
+                <div class="text-center relative z-10 mb-2">
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-[11px] font-semibold text-amber-200 mb-1.5">
+                        <span>Árbol de</span>
+                        <span id="display-owner-name" class="text-white font-bold"></span>
+                        <span>•</span>
+                        <span id="ornament-count-badge" class="text-emerald-300">0 adornos</span>
+                    </div>
+                    <p id="display-welcome-msg" class="text-sm font-medium text-amber-50/90 max-w-xs mx-auto leading-snug"></p>
+                </div>
+
+                <!-- Área Interactiva del Árbol (SVG + Adornos flotantes) -->
+                <div class="relative w-full max-w-[320px] h-[360px] mx-auto select-none my-1">
+                    <!-- SVG del Árbol (Renderizado dinámicamente según estilo) -->
+                    <div id="tree-svg-container" class="w-full h-full flex items-end justify-center"></div>
+
+                    <!-- Capa de Adornos Interactivos -->
+                    <div id="ornaments-layer" class="absolute inset-0 z-20"></div>
+                </div>
+
+                <!-- Pista inferior -->
+                <p class="text-[11px] text-amber-100/60 flex items-center gap-1.5 mt-1">
+                    <span>👆</span>
+                    <span id="tree-tap-hint">Toca cualquier adorno para ver el candado o pista</span>
+                </p>
+            </div>
+
+            <!-- Botones de Acción Principales -->
+            <div class="grid grid-cols-2 gap-3">
+                <button onclick="openAddOrnamentModal()" class="py-3.5 px-4 rounded-2xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white font-display font-bold text-sm shadow-lg shadow-rose-900/40 transition active:scale-95 flex items-center justify-center gap-2 border border-rose-400/30">
+                    <span class="text-lg">🎁</span>
+                    <span>Colgar adorno</span>
+                </button>
+                <button onclick="shareOnWhatsApp()" class="py-3.5 px-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-green-600 hover:from-emerald-500 hover:to-green-500 text-white font-display font-bold text-sm shadow-lg shadow-emerald-900/40 transition active:scale-95 flex items-center justify-center gap-2 border border-emerald-400/30">
+                    <span class="text-lg">📲</span>
+                    <span>Compartir</span>
+                </button>
+            </div>
+
+            <!-- Solo visitantes: invitación a crear su propio árbol -->
+            <button id="btn-create-own" onclick="goCreateOwn()" class="hidden w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-amber-400 to-yellow-500 text-[#07131e] font-display font-extrabold text-sm shadow-lg shadow-amber-500/20 hover:brightness-110 transition active:scale-95">
+                🎄 Crear mi propio arbolito
+            </button>
+
+            <!-- Enlace privado de dueño (Sin login, basado en token) -->
+            <!-- Solo dueño y desde el 25 de diciembre: álbum PDF con todos los mensajes -->
+            <button id="album-btn" onclick="downloadAlbum()" class="hidden w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-amber-400 to-yellow-500 text-[#07131e] font-display font-extrabold text-sm shadow-lg shadow-amber-500/20 hover:brightness-110 transition active:scale-95 flex items-center justify-center gap-2">
+                <span class="text-lg">📄</span>
+                <span>Descargar mi álbum de Navidad (PDF)</span>
+            </button>
+
+            <button id="key-btn" onclick="saveOwnerKeyWhatsApp()" class="hidden w-full py-2.5 px-4 rounded-2xl glass hover:bg-white/10 text-amber-200 text-xs font-semibold flex items-center justify-center gap-2 border border-amber-400/20 transition active:scale-95">
+                <span>🔑</span>
+                <span>Guardar mi llave secreta en WhatsApp</span>
+            </button>
+
+            <!-- Lista compacta de últimos amigos que decoraron (solo dueño) -->
+            <div id="recent-card" class="hidden glass rounded-3xl p-4 mt-1">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="font-display font-bold text-sm text-amber-200 flex items-center gap-1.5">
+                        <span>✨</span> Últimos deseos colgados
+                    </h3>
+                    <span id="status-pill-list" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300">Bloqueado</span>
+                </div>
+                <div id="recent-list" class="space-y-2 max-h-52 overflow-y-auto pr-1"></div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             VISTA 2: PERSONALIZAR
+        ========================================== -->
+        <section id="view-customize" class="hidden flex-1 flex flex-col gap-4">
+            <div class="glass rounded-[2rem] p-5 space-y-5 shadow-2xl">
+                <div class="text-center">
+                    <h2 class="font-display font-bold text-xl text-amber-300">Diseña tu arbolito</h2>
+                    <p class="text-xs text-amber-50/70">Dale tu toque único antes de compartirlo en WhatsApp.</p>
+                </div>
+
+                <!-- Badge Esfera Dorada (si la ganó en el bucle viral) -->
+                <div id="golden-badge-notice" class="hidden p-3 rounded-2xl bg-amber-400/15 border border-amber-400/40 flex items-center gap-2.5 text-xs font-bold text-amber-200">
+                    <span class="text-xl">🌟</span>
+                    <span>¡Esfera Dorada exclusiva desbloqueada en tu árbol!</span>
+                </div>
+
+                <!-- Mini vista previa en vivo -->
+                <div class="bg-[#07131e]/70 rounded-3xl p-3 border border-white/10 flex flex-col items-center relative overflow-hidden">
+                    <div id="mini-tree-preview" class="w-40 h-48 flex items-end justify-center"></div>
+                    <p id="mini-preview-name" class="font-display font-bold text-sm text-amber-200 mt-1"></p>
+                </div>
+
+                <!-- Nombre -->
+                <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-amber-200 uppercase tracking-wider">Tu nombre</label>
+                    <input id="input-owner-name" type="text" maxlength="20" value="" placeholder="Ej: Valeria" oninput="updateCustomizationFromInputs()" class="w-full px-4 py-3 rounded-2xl bg-white/10 border border-white/15 text-white placeholder-white/40 focus:outline-none focus:border-amber-400 text-sm font-semibold">
+                </div>
+
+                <!-- Mensaje de bienvenida -->
+                <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-amber-200 uppercase tracking-wider">Mensaje de bienvenida</label>
+                    <textarea id="input-welcome-msg" rows="2" maxlength="90" oninput="updateCustomizationFromInputs()" class="w-full px-4 py-3 rounded-2xl bg-white/10 border border-white/15 text-white placeholder-white/40 focus:outline-none focus:border-amber-400 text-sm resize-none">¡Decora mi arbolito y déjame un mensaje secreto para abrirlo en Navidad!</textarea>
+                </div>
+
+                <!-- Estilo de Árbol -->
+                <div class="space-y-2">
+                    <label class="text-xs font-bold text-amber-200 uppercase tracking-wider">Estilo de árbol</label>
+                    <div class="grid grid-cols-2 gap-2" id="style-selector">
+                        <button onclick="setTreeStyle('clasico')" data-style="clasico" class="cust-btn p-2.5 rounded-2xl border text-left transition flex items-center gap-2 text-xs font-semibold">
+                            <span class="text-lg">🌲</span> Pino Clásico
+                        </button>
+                        <button onclick="setTreeStyle('minimal')" data-style="minimal" class="cust-btn p-2.5 rounded-2xl border text-left transition flex items-center gap-2 text-xs font-semibold">
+                            <span class="text-lg">✨</span> Minimalista Neón
+                        </button>
+                        <button onclick="setTreeStyle('palmera')" data-style="palmera" class="cust-btn p-2.5 rounded-2xl border text-left transition flex items-center gap-2 text-xs font-semibold">
+                            <span class="text-lg">🌴</span> Palmera Navideña
+                        </button>
+                        <button onclick="setTreeStyle('pixel')" data-style="pixel" class="cust-btn p-2.5 rounded-2xl border text-left transition flex items-center gap-2 text-xs font-semibold">
+                            <span class="text-lg">👾</span> Retro Pixel
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Color de Luces -->
+                <div class="space-y-2">
+                    <label class="text-xs font-bold text-amber-200 uppercase tracking-wider">Luces del árbol</label>
+                    <div class="grid grid-cols-4 gap-2" id="lights-selector">
+                        <button onclick="setLightsColor('calidas')" data-lights="calidas" class="lights-btn p-2 rounded-2xl border flex flex-col items-center gap-1 text-[10px] font-bold">
+                            <span class="w-5 h-5 rounded-full bg-amber-300 shadow-[0_0_8px_#fcd34d]"></span> Cálidas
+                        </button>
+                        <button onclick="setLightsColor('multi')" data-lights="multi" class="lights-btn p-2 rounded-2xl border flex flex-col items-center gap-1 text-[10px] font-bold">
+                            <span class="w-5 h-5 rounded-full bg-gradient-to-tr from-red-500 via-yellow-400 to-blue-400"></span> Multi
+                        </button>
+                        <button onclick="setLightsColor('hielo')" data-lights="hielo" class="lights-btn p-2 rounded-2xl border flex flex-col items-center gap-1 text-[10px] font-bold">
+                            <span class="w-5 h-5 rounded-full bg-sky-300 shadow-[0_0_8px_#7dd3fc]"></span> Hielo
+                        </button>
+                        <button onclick="setLightsColor('pastel')" data-lights="pastel" class="lights-btn p-2 rounded-2xl border flex flex-col items-center gap-1 text-[10px] font-bold">
+                            <span class="w-5 h-5 rounded-full bg-pink-300 shadow-[0_0_8px_#f9a8d4]"></span> Pastel
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Punta del Árbol -->
+                <div class="space-y-2">
+                    <label class="text-xs font-bold text-amber-200 uppercase tracking-wider">En la punta</label>
+                    <div class="grid grid-cols-3 gap-2" id="topper-selector">
+                        <button onclick="setTopper('estrella')" data-topper="estrella" class="topper-btn p-2.5 rounded-2xl border text-center text-xs font-semibold">
+                            ⭐ Estrella
+                        </button>
+                        <button onclick="setTopper('angel')" data-topper="angel" class="topper-btn p-2.5 rounded-2xl border text-center text-xs font-semibold">
+                            👼 Ángel
+                        </button>
+                        <button onclick="setTopper('mono')" data-topper="mono" class="topper-btn p-2.5 rounded-2xl border text-center text-xs font-semibold">
+                            🎀 Moño
+                        </button>
+                    </div>
+                </div>
+
+                <button id="save-tree-btn" onclick="saveAndGoToTree()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-yellow-500 text-[#07131e] font-display font-extrabold text-sm shadow-lg shadow-amber-500/20 hover:brightness-110 transition active:scale-95">
+                    Guardar y ver mi árbol
+                </button>
+            </div>
+        </section>
+
+        <!-- =========================================
+             VISTA 3: HISTORIA 9:16 (Recap + Wrapped)
+        ========================================== -->
+        <section id="view-story" class="hidden flex-1 flex flex-col items-center gap-4">
+            <div class="text-center">
+                <h2 class="font-display font-bold text-xl text-amber-300">Tu Historia 9:16 (Wrapped)</h2>
+                <p class="text-xs text-amber-50/70">Lista para subir a Estados de WhatsApp o Instagram.</p>
+            </div>
+
+            <!-- Tarjeta Vertical 9:16 -->
+            <div class="w-full max-w-[300px] aspect-[9/16] rounded-[2.25rem] p-5 flex flex-col justify-between relative overflow-hidden shadow-2xl border-2 border-amber-300/35" style="background: linear-gradient(175deg, #07131e 0%, #0d2b22 55%, #163018 100%);">
+                <div class="absolute -top-10 -right-10 w-36 h-36 bg-amber-400/20 rounded-full blur-2xl"></div>
+                <div class="absolute -bottom-10 -left-10 w-36 h-36 bg-red-500/20 rounded-full blur-2xl"></div>
+
+                <!-- Header de la Story -->
+                <div class="relative z-10 text-center">
+                    <span class="inline-block px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/30 text-[10px] font-bold tracking-widest uppercase text-amber-300 mb-1.5">
+                        Árbol Secreto • 2026
+                    </span>
+                    <h3 id="story-title" class="font-display font-extrabold text-lg text-white leading-tight">
+                        ¡Feliz Navidad!
+                    </h3>
+                </div>
+
+                <!-- Mini árbol en la Story -->
+                <div id="story-tree-preview" class="relative z-10 w-36 h-40 mx-auto flex items-end justify-center my-0.5"></div>
+
+                <!-- Estadísticas tipo Spotify Wrapped -->
+                <div id="story-wrapped-stats" class="relative z-10 grid grid-cols-3 gap-1.5 text-center"></div>
+
+                <!-- Espacio sutil para sticker de enlace de WhatsApp -->
+                <div class="relative z-10 border-2 border-dashed border-amber-300/45 bg-amber-400/10 rounded-2xl py-2.5 px-3 text-center">
+                    <p class="text-[10px] font-bold text-amber-200 tracking-wide">🔗 Pega tu sticker de enlace aquí</p>
+                </div>
+
+                <!-- Footer de la Story -->
+                <div class="relative z-10 text-center pt-1.5 border-t border-white/10">
+                    <p class="text-[10px] text-amber-100/80 font-semibold">arbolsecreto.app</p>
+                </div>
+            </div>
+
+            <div class="w-full max-w-[300px] space-y-2.5">
+                <button onclick="shareStoryWhatsApp()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-green-600 text-white font-display font-bold text-sm shadow-lg shadow-emerald-900/40 hover:brightness-110 transition active:scale-95 flex items-center justify-center gap-2">
+                    <span>📲</span> Compartir en Estados de WhatsApp
+                </button>
+                <p id="story-hint" class="text-[11px] text-center text-amber-100/60">
+                    Tip: Toma captura o compártela directamente en tu Estado y pega encima el link de tu árbol.
+                </p>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- =========================================
+         MODAL 1: VER MENSAJE (Bloqueado / Pista FOMO / Desbloqueado)
+    ========================================== -->
+    <div id="view-message-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+        <div class="glass-strong w-full max-w-sm rounded-[2rem] p-6 relative modal-pop shadow-2xl text-center">
+            <button onclick="closeModal('view-message-modal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white text-sm">✕</button>
+            <div id="modal-ornament-emoji" class="text-5xl mb-2 drop-shadow-lg">🔴</div>
+            <h3 id="modal-msg-title" class="font-display font-extrabold text-xl text-amber-300 mb-1">¡Todavía no es Navidad!</h3>
+            <p id="modal-msg-sender" class="text-xs font-semibold text-emerald-300 mb-4">De: Sofía</p>
+            
+            <!-- Cuerpo del mensaje -->
+            <div id="modal-msg-body-box" class="bg-white/10 border border-white/15 rounded-2xl p-4 mb-5">
+                <p id="modal-msg-text" class="text-sm leading-relaxed text-amber-50"></p>
+            </div>
+
+            <!-- Botones del modal -->
+            <div id="modal-msg-actions" class="flex flex-col gap-2"></div>
+        </div>
+    </div>
+
+    <!-- =========================================
+         MODAL 2: COLGAR UN ADORNO (Nuevo mensaje)
+    ========================================== -->
+    <div id="add-ornament-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+        <div class="glass-strong w-full max-w-sm rounded-[2rem] p-5 relative modal-pop shadow-2xl max-h-[92vh] overflow-y-auto">
+            <button onclick="closeModal('add-ornament-modal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white text-sm">✕</button>
+            <h3 class="font-display font-extrabold text-xl text-amber-300 mb-1">Cuelga tu adorno</h3>
+            <p class="text-xs text-amber-50/70 mb-4">Tu mensaje quedará bajo llave hasta el 25 de diciembre.</p>
+
+            <!-- Selector de adorno -->
+            <label class="text-[11px] font-bold text-amber-200 uppercase tracking-wider">1. Elige tu adorno</label>
+            <div class="grid grid-cols-5 gap-2 my-2 mb-4" id="new-ornament-picker">
+                <button type="button" onclick="selectNewOrnament('🔴')" data-emoji="🔴" class="pick-orn text-2xl p-2 rounded-2xl bg-amber-400/20 border-2 border-amber-400 transition">🔴</button>
+                <button type="button" onclick="selectNewOrnament('🔔')" data-emoji="🔔" class="pick-orn text-2xl p-2 rounded-2xl bg-white/10 border-2 border-transparent transition">🔔</button>
+                <button type="button" onclick="selectNewOrnament('🎁')" data-emoji="🎁" class="pick-orn text-2xl p-2 rounded-2xl bg-white/10 border-2 border-transparent transition">🎁</button>
+                <button type="button" onclick="selectNewOrnament('🍪')" data-emoji="🍪" class="pick-orn text-2xl p-2 rounded-2xl bg-white/10 border-2 border-transparent transition">🍪</button>
+                <button type="button" onclick="selectNewOrnament('🎀')" data-emoji="🎀" class="pick-orn text-2xl p-2 rounded-2xl bg-white/10 border-2 border-transparent transition">🎀</button>
+            </div>
+
+            <!-- Mensaje -->
+            <label class="text-[11px] font-bold text-amber-200 uppercase tracking-wider">2. Escribe tu mensaje secreto</label>
+            <textarea id="new-msg-text" rows="3" maxlength="160" placeholder="Ej: ¡Gracias por todas las risas de este año! Te deseo lo mejor..." class="w-full mt-1.5 mb-3 px-3.5 py-2.5 rounded-2xl bg-white/10 border border-white/15 text-white placeholder-white/40 text-sm focus:outline-none focus:border-amber-400 resize-none"></textarea>
+
+            <!-- Toggle Anónimo -->
+            <div class="flex items-center justify-between bg-white/5 border border-white/10 rounded-2xl px-3.5 py-2.5 mb-3">
+                <span class="text-xs font-semibold text-amber-100">🕵️ Enviar en modo anónimo</span>
+                <label class="relative inline-flex items-center cursor-pointer">
+                    <input id="new-msg-anon" type="checkbox" onchange="toggleAnonInput()" class="sr-only peer">
+                    <div class="w-10 h-5 bg-white/20 rounded-full peer peer-checked:after:translate-x-5 after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-amber-400"></div>
+                </label>
+            </div>
+
+            <!-- Nombre o Pista -->
+            <div id="sender-name-group" class="mb-4">
+                <label class="text-[11px] font-bold text-amber-200 uppercase tracking-wider">Tu nombre</label>
+                <input id="new-msg-sender" type="text" maxlength="20" placeholder="Ej: Mateo" class="w-full mt-1 px-3.5 py-2.5 rounded-2xl bg-white/10 border border-white/15 text-white placeholder-white/40 text-sm focus:outline-none focus:border-amber-400">
+            </div>
+
+            <div id="sender-hint-group" class="mb-4 hidden">
+                <label class="text-[11px] font-bold text-amber-200 uppercase tracking-wider">Pista secreta (FOMO)</label>
+                <input id="new-msg-hint" type="text" maxlength="45" placeholder="Ej: Es de tu círculo cercano y ama el café" class="w-full mt-1 px-3.5 py-2.5 rounded-2xl bg-white/10 border border-white/15 text-white placeholder-white/40 text-sm focus:outline-none focus:border-amber-400">
+            </div>
+
+            <button onclick="submitNewOrnament()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-yellow-500 text-[#07131e] font-display font-extrabold text-sm shadow-lg hover:brightness-110 transition active:scale-95">
+                🎄 Colgar en el arbolito
+            </button>
+        </div>
+    </div>
+
+    <!-- =========================================
+         MODAL 3: BUCLE DE RECIPROCIDAD VIRAL
+    ========================================== -->
+    <div id="reciprocity-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div class="glass-strong w-full max-w-sm rounded-[2rem] p-6 relative modal-pop shadow-2xl text-center">
+            <div class="text-6xl mb-2 drop-shadow-[0_0_16px_rgba(244,196,48,0.8)]">🌟</div>
+            <h3 class="font-display font-extrabold text-2xl text-amber-300 mb-1">¡Tu adorno ya cuelga!</h3>
+            <p class="text-xs text-amber-50/85 mb-5 leading-relaxed">
+                Ahora es tu turno de recibir mensajes secretos de tus amigos y familia antes del 25 de diciembre.
+            </p>
+            <button onclick="claimGoldenSphereAndCreate()" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 text-[#07131e] font-display font-extrabold text-sm shadow-xl shadow-amber-500/30 hover:brightness-110 transition active:scale-95 mb-2.5">
+                ¡Listo! Ahora crea tu propio arbolito y gana la Esfera Dorada
+            </button>
+            <button onclick="closeModal('reciprocity-modal')" class="w-full py-2.5 rounded-2xl bg-white/10 text-white/80 text-xs font-semibold hover:bg-white/20">
+                Seguir viendo este árbol
+            </button>
+        </div>
+    </div>
+
+    <!-- =========================================
+         MODAL 4: TARJETA "RESPONDER EN MI ESTADO" (25 Dic)
+    ========================================== -->
+    <div id="reply-card-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="w-full max-w-[300px] modal-pop flex flex-col gap-3">
+            <!-- Tarjeta Estética 9:16 lista para captura/Estado -->
+            <div class="w-full aspect-[9/16] rounded-[2rem] p-6 flex flex-col justify-between relative overflow-hidden border-2 border-amber-300/45 shadow-2xl" style="background: linear-gradient(165deg, #07131e 0%, #103025 60%, #1d3b1e 100%);">
+                <div class="absolute -top-8 -right-8 w-32 h-32 bg-amber-400/20 rounded-full blur-2xl"></div>
+                <div class="relative z-10 text-center">
+                    <span class="px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-bold uppercase tracking-widest">Mensaje de Navidad 🎄</span>
+                </div>
+                <div class="relative z-10 glass rounded-3xl p-5 text-center border-amber-300/30">
+                    <div id="reply-card-emoji" class="text-4xl mb-2">🔴</div>
+                    <p id="reply-card-sender" class="text-xs font-bold text-emerald-300 mb-2">De: Sofía</p>
+                    <p id="reply-card-text" class="text-sm font-medium text-white leading-relaxed italic">"¡Feliz Navidad!"</p>
+                </div>
+                <div class="relative z-10 text-center space-y-1">
+                    <p id="reply-card-owner" class="font-display font-bold text-sm text-amber-200">Gracias por llenar mi árbol ✨</p>
+                    <p class="text-[10px] text-white/60">arbolsecreto.app</p>
+                </div>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="downloadReplyCardToast()" class="flex-1 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-green-600 text-white font-display font-bold text-xs shadow-lg">
+                    📲 Subir a mi Estado
+                </button>
+                <button onclick="closeModal('reply-card-modal')" class="px-4 py-3 rounded-2xl glass text-white text-xs font-semibold">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================
+         MODAL 5: ÁLBUM PDF (preparando / listo / error)
+    ========================================== -->
+    <div id="album-modal" class="fixed inset-0 z-[90] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div class="glass-strong w-full max-w-sm rounded-[2rem] p-6 relative modal-pop shadow-2xl text-center">
+            <div id="album-modal-icon" class="text-5xl mb-2">📄</div>
+            <h3 id="album-modal-title" class="font-display font-extrabold text-xl text-amber-300 mb-1">Preparando tu álbum…</h3>
+            <p id="album-modal-text" class="text-xs text-amber-50/80 mb-5 leading-relaxed"></p>
+            <div id="album-modal-actions" class="flex flex-col gap-2"></div>
+        </div>
+    </div>
+
+    <!-- Toast de Notificación -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[80] px-5 py-3 rounded-full glass-strong text-amber-200 text-xs font-bold shadow-2xl border border-amber-400/40 transition-all duration-300 opacity-0 translate-y-4 pointer-events-none whitespace-nowrap">
+        Notificación
+    </div>
+
+    <!-- =========================================
+         LÓGICA DE LA APLICACIÓN (JavaScript + localStorage)
+    ========================================== -->
+    <script src="/art.js"></script>
+    <script src="/app.js"></script>
+    <script src="/album.js"></script>
+</body>
+</html>

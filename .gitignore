@@ -1,0 +1,6 @@
+node_modules/
+.aws-sam/
+samconfig.local.toml
+# Generado por "npm run build:css"
+frontend/styles.css
+frontend/vendor/
