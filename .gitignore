@@ -4,3 +4,5 @@ samconfig.local.toml
 # Generado por "npm run build:css"
 frontend/styles.css
 frontend/vendor/
+# Documento interno, no se publica
+readme_arquitectura_aws_y_gu_a_de_despliegue.md
